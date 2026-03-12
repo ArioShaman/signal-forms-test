@@ -1,0 +1,97 @@
+<form
+  [formRoot]="personalForm"
+  tuiForm="m"
+>
+  <fieldset>
+    <div class="stack">
+      <tui-textfield
+        data-size="m"
+        tuiIcons
+        style="
+          --t-icon-start: url(https://taiga-ui.dev/assets/taiga-ui/icons/user.svg);
+        "
+      >
+        <input
+          tuiTextfield
+          tuiAppearance
+          data-appearance="textfield"
+          placeholder="Фамилия"
+          [formField]="personalForm.lastName"
+        />
+        <label tuiLabel>Фамилия</label>
+      </tui-textfield>
+
+      <app-error [formField]="personalForm.lastName"/>
+    </div>
+
+    <div class="stack">
+      <tui-textfield
+        tuiIcons
+        style="
+          --t-icon-start: url(https://taiga-ui.dev/assets/taiga-ui/icons/user.svg);
+        "
+        data-size="m"
+      >
+        <input
+          tuiTextfield
+          tuiAppearance
+          data-appearance="textfield"
+          placeholder="Имя"
+          [formField]="personalForm.firstName"
+        />
+        <label tuiLabel>Имя</label>
+      </tui-textfield>
+
+      <app-error [formField]="personalForm.firstName"/>
+    </div>
+  </fieldset>
+
+
+  <label tuiBlock="s">
+    <input
+      tuiSwitch
+      type="checkbox"
+      [formField]="personalForm.isLegalUnit"
+    />
+
+    Пользователь - юр лицо
+  </label>
+
+  @if (personalForm.legalData().hidden()) {
+    <legal-form
+      [formField]="personalForm.legalData"
+    />
+  }
+
+
+  <div class="btns">
+    <button
+      tuiButton
+      tuiAppearance
+      tuiIcons
+      data-appearance="primary"
+      data-size="m"
+      style="
+        --t-icon-end: url(https://taiga-ui.dev/assets/taiga-ui/icons/log-in.svg);
+      "
+      (click)="onSubmit($event)"
+    >
+      Сохранить
+    </button>
+  
+    <button
+      tuiButton
+      tuiAppearance
+      data-appearance="flat"
+      data-size="m"
+      type="button"
+    >
+      Cancel
+    </button>
+  </div>
+</form>
+
+<div>
+  Result: {{ personalDataModel() | json }}
+  <br>
+</div>
